@@ -516,7 +516,7 @@ function renderPhrases(filter=activePhraseFilter, query=($('#phraseSearch')?.val
  const list=phraseData.filter(p=>(filter==='全部'||p.category===filter)&&([p.phrase,p.category,p.meaning,p.example,p.translation,...(p.examples||[]).flat(),p.tip||''].join(' ')).toLowerCase().includes(q));
  const total=$('#phraseCountTotal');if(total)total.textContent=phraseData.length;
  const count=$('#phraseCount');if(count)count.textContent='显示 '+list.length+' / '+phraseData.length+' 条短语';
- $('#phraseFilters [data-phrasefilter]').forEach(b=>b.classList.toggle('active',b.dataset.phrasefilter===filter));
+ $$('#phraseFilters [data-phrasefilter]').forEach(b=>b.classList.toggle('active',b.dataset.phrasefilter===filter));
  const grid=$('#phraseGrid');if(!grid)return;
  grid.innerHTML=list.map(p=>{
   const examples=p.examples?.length?p.examples:(p.example?[[p.example,p.translation||'']]:[]);
